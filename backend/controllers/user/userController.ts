@@ -3,7 +3,6 @@ import pool from '../../config/db';
 import { RowDataPacket, ResultSetHeader } from 'mysql2';
 
 
-// CREATE USER
 export const createUser = async (req: Request, res: Response) => {
   try {
 
@@ -83,7 +82,7 @@ export const recordUsage = async (req: Request, res: Response) => {
       });
     }
 
-    // insert usage
+   
     await pool.execute(
       `INSERT INTO UsageRecords 
       (userId, action, usedUnits)
@@ -91,7 +90,7 @@ export const recordUsage = async (req: Request, res: Response) => {
       [userId, action, usedUnits]
     );
 
-    // get active plan
+   
     const [planData] = await pool.execute<RowDataPacket[]>(
       `SELECT p.*
        FROM Subscriptions s
@@ -109,7 +108,7 @@ export const recordUsage = async (req: Request, res: Response) => {
 
     const plan = planData[0];
 
-    // total usage
+   
     const [usageData] = await pool.execute<RowDataPacket[]>(
       `SELECT SUM(usedUnits) AS totalUsed
        FROM UsageRecords
@@ -143,7 +142,7 @@ export const recordUsage = async (req: Request, res: Response) => {
 };
 
 
-// GET CURRENT USAGE
+
 export const getCurrentUsage = async (req: Request, res: Response) => {
   try {
 
